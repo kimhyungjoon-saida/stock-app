@@ -56,13 +56,6 @@
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
   </style>
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
 </head>
 <body>
 
@@ -116,7 +109,7 @@
           <h2 class="font-bold text-sm text-white leading-tight">원금회복 스윙 프로</h2>
           <span id="connection-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">2026.11 시세</span>
         </div>
-        <p class="text-[11px] text-slate-400" id="header-rate-info">환율 1$ = 1,400.0원 | 가용예수금 0원</p>
+        <p class="text-[11px] text-slate-400" id="header-rate-info">환율 1$ = 1,338.5원 | 가용 $680</p>
       </div>
     </div>
     <div class="flex items-center gap-1">
@@ -146,20 +139,20 @@
         </button>
       </div>
       <div class="flex items-baseline justify-between">
-        <div class="text-2xl font-extrabold text-white tracking-tight" id="summary-initial-principal">0원</div>
-        <div class="text-[11px] text-slate-400" id="summary-invested-detail">주식매입 0원 + 예수금 0원</div>
+        <div class="text-2xl font-extrabold text-white tracking-tight" id="summary-initial-principal">37,282,682원</div>
+        <div class="text-[11px] text-slate-400" id="summary-invested-detail">주식매입 36,372,502원 + 예수금 910,180원</div>
       </div>
 
       <!-- 현재 평가금액 vs 손익 비교 그리드 -->
       <div class="grid grid-cols-2 gap-2.5 mt-3 pt-3 border-t border-slate-800/80">
         <div class="bg-slate-900/70 rounded-xl p-2.5">
           <div class="text-[11px] text-slate-400">현재 총 평가자산 (주식+예수금)</div>
-          <div class="text-base font-bold text-white mt-0.5" id="summary-current-total">0원</div>
-          <div class="text-[10px] text-slate-400 mt-0.5" id="summary-stock-eval-only">주식평가: 0원</div>
+          <div class="text-base font-bold text-white mt-0.5" id="summary-current-total">24,974,475원</div>
+          <div class="text-[10px] text-slate-400 mt-0.5" id="summary-stock-eval-only">주식평가: 24,064,295원</div>
         </div>
         <div class="bg-slate-900/70 rounded-xl p-2.5">
           <div class="text-[11px] text-slate-400">총 누적 손익 (전체 수익률)</div>
-          <div class="text-base font-bold kr-down mt-0.5" id="summary-total-pnl">0원 (0.0%)</div>
+          <div class="text-base font-bold kr-down mt-0.5" id="summary-total-pnl">-12,308,207원 (-33.0%)</div>
           <div class="text-[10px] text-slate-400 mt-0.5" id="summary-stock-pnl-only">종목손익 합계와 100% 일치</div>
         </div>
       </div>
@@ -168,13 +161,13 @@
       <div class="mt-3.5">
         <div class="flex justify-between text-xs mb-1">
           <span class="text-slate-300 font-medium">원금 100% 회수까지 필요한 금액</span>
-          <span class="font-bold text-amber-400" id="summary-needed-krw">0원 필요 (0.0%)</span>
+          <span class="font-bold text-amber-400" id="summary-needed-krw">+12,308,207원 필요 (+49.3%)</span>
         </div>
         <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
           <div id="recovery-progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 67%"></div>
         </div>
         <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-          <span id="recovery-progress-text">현재 원금 보존율: 100.0%</span>
+          <span id="recovery-progress-text">현재 원금 보존율: 67.0%</span>
           <span>목표: 원금 100% 회복</span>
         </div>
       </div>
@@ -183,7 +176,7 @@
       <div class="mt-3 bg-indigo-950/50 border border-indigo-500/30 rounded-xl p-3 flex items-center justify-between gap-2">
         <div>
           <div class="text-[11px] text-indigo-300 font-medium">추가 매수 가능 예수금 (달러 $ + 원화 ₩ 합산)</div>
-          <div class="text-sm font-bold text-white mt-0.5" id="summary-available-seed">$0 + 0원 <span class="text-xs font-normal text-indigo-200">(총 0원)</span></div>
+          <div class="text-sm font-bold text-white mt-0.5" id="summary-available-seed">$680 + 0원 <span class="text-xs font-normal text-indigo-200">(총 910,180원)</span></div>
         </div>
         <button onclick="openConfigModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 text-[11px] font-semibold whitespace-nowrap">
           예수금($/₩) 수정
@@ -267,7 +260,7 @@
         <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">KRX 호가단위 정밀계산</span>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        보유 예수금과 보유 주식 일부 매도금을 결합해 <b>1차 저점 매수 → 반등 시 1차 매도(익절)</b>하여 <b>주식수를 늘리고 평단가를 낮추는</b> 정확한 숫자를 계산합니다.
+        추가 예수금(<b>$680 = 약 91만 원</b>)과 보유 주식 일부 매도금을 결합해 <b>1차 저점 매수 → 반등 시 1차 매도(익절)</b>하여 <b>주식수를 늘리고 평단가를 낮추는</b> 정확한 숫자를 계산합니다.
       </p>
 
       <!-- 대상 종목 선택 -->
@@ -281,7 +274,7 @@
           <div>
             <label class="block text-xs text-slate-400 mb-1">2. 현재 보유분 부분매도 비율(%)</label>
             <select id="reb-sell-pct" onchange="calculateRebalance()" class="w-full px-3 py-2.5 rounded-xl text-sm">
-              <option value="0">0% (매도 없이 예수금만 투입)</option>
+              <option value="0">0% (매도 없이 $680만 투입)</option>
               <option value="15">15% 부분 매도 후 저점 재매수</option>
               <option value="20" selected>20% 부분 매도 (권장: 삼성전자 5주)</option>
               <option value="30">30% 부분 매도 (삼성전자 8주)</option>
@@ -340,9 +333,9 @@
         </button>
       </div>
 
-      <!-- 가용 예수금 기준 안전 스윙 가이드 -->
+      <!-- 예수금($680) 기준 안전 스윙 가이드 -->
       <div class="mt-3 p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center justify-between">
-        <span id="rec-budget-banner" class="break-words"><i class="fa-solid fa-circle-check mr-1"></i> 가용 예산 이내 실제 매수 가능 수량·수익금 정확 계산</span>
+        <span id="rec-budget-banner" class="break-words"><i class="fa-solid fa-circle-check mr-1"></i> 가용 예산 <b>$680(910,180원)</b> 이내 실제 매수 가능 수량·수익금 정확 계산</span>
       </div>
 
       <!-- 스캔 통계 & 보유종목 제외 토글 -->
@@ -398,6 +391,63 @@
           AI 분석 실행
         </button>
       </div>
+    </div>
+
+    <!-- [신규] AI 추천 주간 모의투자 & 수익률 통계 (성적표) -->
+    <div id="ai-scorecard-card" class="glass-card p-4 space-y-3 border border-emerald-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h4 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+            📊 AI 추천 주간 모의투자 &amp; 수익률 통계
+          </h4>
+          <p class="text-[11px] text-slate-400 break-words">AI 추천 매수가 기준 7일간 실제 일봉(고가·저가·종가) 검증 성적표</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="recordCurrentRecommendationsToScorecard(false)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold whitespace-nowrap">
+            + 현재 추천 기록
+          </button>
+          <button type="button" id="btn-scorecard-eval" onclick="evaluateAiScorecard(false)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-200 text-[11px] font-semibold whitespace-nowrap">
+            🔄 주간 성과 갱신
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800">
+          <button type="button" data-sc-range="7D" onclick="setAiScorecardRange('7D')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white">최근 7일</button>
+          <button type="button" data-sc-range="30D" onclick="setAiScorecardRange('30D')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400">최근 30일</button>
+          <button type="button" data-sc-range="ALL" onclick="setAiScorecardRange('ALL')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400">전체 누적</button>
+        </div>
+        <span id="sc-summary-count" class="text-[11px] text-slate-400 tabular-nums">총 0건 추적중</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">주간 평균 수익률</div>
+          <div id="sc-kpi-avg" class="text-sm font-extrabold text-slate-200 mt-0.5 tabular-nums">0.00%</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">적중 승률</div>
+          <div id="sc-kpi-winrate" class="text-sm font-extrabold text-indigo-300 mt-0.5 tabular-nums">0.0%</div>
+          <div id="sc-kpi-wl" class="text-[10px] text-slate-400 tabular-nums">0승 0패</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">목표 / 손절 도달</div>
+          <div id="sc-kpi-hits" class="text-sm font-extrabold text-white mt-0.5 tabular-nums">🎯 0 / 🛑 0</div>
+          <div id="sc-kpi-status" class="text-[10px] text-slate-400 tabular-nums">진행 0 · 완료 0</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">100만원/종목 모의손익</div>
+          <div id="sc-kpi-pnl" class="text-sm font-extrabold text-slate-200 mt-0.5 tabular-nums">0원</div>
+        </div>
+      </div>
+
+      <div id="sc-weekly-bars" class="hidden bg-slate-900/60 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5"></div>
+      <div id="sc-history-list" class="space-y-2"></div>
+
+      <p class="text-[10px] text-slate-500 leading-relaxed">
+        ※ 실제 일봉(고가·저가·종가) 및 실시간 현재가 기준 7일 모의 계산(수수료·세금 미반영)이며, 동일 일봉 내 손절·목표 동시 터치 시 손절을 우선 적용하는 보수적 기준입니다.
+      </p>
     </div>
 
     <!-- 추천 종목 리스트 -->
@@ -506,7 +556,7 @@
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">매수 평균가</label>
-          <input type="number" step="any" id="h-avg" required placeholder="매입 평균단가" class="w-full px-3 py-2.5 rounded-xl text-xs" />
+          <input type="number" step="any" id="h-avg" required placeholder="259396" class="w-full px-3 py-2.5 rounded-xl text-xs" />
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">현재가</label>
@@ -683,7 +733,7 @@
   </div>
 </div>
 
-<!-- ==================== [모달 3] 최초 투자원금 / 예수금 / 데이터 초기화 설정 모달 ==================== -->
+<!-- ==================== [모달 3] 최초 투자원금 / 예수금($680) / 데이터 초기화 설정 모달 ==================== -->
 <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
   <div class="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-[#111827] border-t sm:border border-slate-700 rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
     <div class="flex items-center justify-between gap-2">
@@ -1296,7 +1346,7 @@
 
   function normalizeRecommendationWithPair(rawRec, options = {}) {
     const src = rawRec && typeof rawRec === "object" ? rawRec : {};
-    const defaultCash = isAppStateReady && appState ? getTotalCashKrw() : 0;
+    const defaultCash = isAppStateReady && appState ? getTotalCashKrw() : Math.round(680 * 1338.5);
     const {
       totalCashKrw = defaultCash,
       heldCodes = null,
@@ -1467,7 +1517,7 @@
   function buildRecommendationItem(base) {
     const hasState = isAppStateReady && appState;
     const heldSet = hasState ? getHeldCodeSet() : new Set();
-    const totalCashKrw = hasState ? getTotalCashKrw() : 0;
+    const totalCashKrw = hasState ? getTotalCashKrw() : Math.round(680 * 1338.5);
     const mainCode = String(base?.code || "").trim().toUpperCase();
     const relCode = String(base?.related_stock?.code || "").trim().toUpperCase();
     return normalizeRecommendationWithPair(base, {
@@ -1480,23 +1530,226 @@
     });
   }
 
-  // 배포용 클린 초기 상태 (개인 자산/예시 보유종목 제거됨 — 로그인 후 [⚙ 설정]에서 Google Sheets 동기화로 불러오세요)
+  // 2026년 11월 실제 주가 반영 초기 상태
+  // 보유종목 5개 매입원금 합계(36,372,502원) + 예수금($680 × 1,338.5원 = 910,180원) = 최초 총투자 원금 37,282,682원
+  // 현재 주식 평가금(24,064,295원) + 예수금(910,180원) = 24,974,475원 -> 총 손익 -12,308,207원 (-33.0% 정확 일치)
   const DEFAULT_STATE = {
     auth: { username: "admin", password: "1234" },
     config: {
-      initial_principal_krw: 0,
-      available_usd: 0.0,
+      initial_principal_krw: 37282682,
+      available_usd: 680.0,
       available_krw: 0.0,
-      usd_krw_rate: 1400.0,
-      target_loss_pct: 0.0,
+      usd_krw_rate: 1338.5,
+      target_loss_pct: -33.0,
       dart_api_key: ""
     },
-    holdings: [],
-    transactions: [],
-    recommendations: [],
+    holdings: [
+      {
+        id: 1,
+        code: "005930",
+        name: "삼성전자",
+        market: "KR",
+        currency: "KRW",
+        qty: 27,
+        avg_price: 259396,
+        current_price: 207481, // 27주 * 259,396원 = 7,003,692원 / 평가 5,601,987원 / 손실 -1,401,705원 (-20.0%)
+        note: "핵심 보유주 (27주 | 평단 259,396원 | 수익률 -20.0%)"
+      },
+      {
+        id: 2,
+        code: "000660",
+        name: "SK하이닉스",
+        market: "KR",
+        currency: "KRW",
+        qty: 5,
+        avg_price: 1890000,
+        current_price: 1256000, // 2026.11 실제 현재가 1,256,000원 반영
+        note: "국내 반도체 (현재가 1,256,000원 반영 · 터치하여 내 종목으로 수정)"
+      },
+      {
+        id: 3,
+        code: "035420",
+        name: "NAVER",
+        market: "KR",
+        currency: "KRW",
+        qty: 25,
+        avg_price: 295000,
+        current_price: 183500, // 2026.11 실제 현재가 183,500원 반영
+        note: "국내 AI/IT 우량주 (현재가 183,500원 반영 · 터치하여 수정)"
+      },
+      {
+        id: 4,
+        code: "TSLA",
+        name: "테슬라 (Tesla)",
+        market: "US",
+        currency: "USD",
+        qty: 10,
+        avg_price: 595.0,
+        current_price: 397.45, // 2026.11.12 종가 $397.45 반영
+        note: "해외주식 1 (현재가 $397.45 반영 · 터치하여 수정)"
+      },
+      {
+        id: 5,
+        code: "NVDA",
+        name: "엔비디아 (NVIDIA)",
+        market: "US",
+        currency: "USD",
+        qty: 15,
+        avg_price: 255.0,
+        current_price: 166.19, // 2026.11.12 종가 $166.19 반영
+        note: "해외주식 2 (현재가 $166.19 반영 · 터치하여 수정)"
+      }
+    ],
+    transactions: [
+      {
+        id: 1,
+        tx_date: new Date().toISOString().slice(0, 10),
+        tx_type: "BUY",
+        market: "KR",
+        currency: "KRW",
+        code: "005930",
+        name: "삼성전자",
+        price: 259396,
+        qty: 27,
+        total_amount: 7003692,
+        source_tag: "초기보유",
+        memo: "삼성전자 27주 (평균가 259,396원 / 평가손실 -1,401,705원)"
+      }
+    ],
+    recommendations: [
+      buildRecommendationItem({
+        code: "005930",
+        name: "삼성전자",
+        sector: "반도체/HBM",
+        current_price: 207500,
+        change_pct: 0.48,
+        rsi_14: 36.5,
+        supply_trend: "외국인·기관 낙폭과대 저점 분할 순매수 유입",
+        live_notices: ["[공시/밸류업] 주주가치 제고 자사주 매입 및 차세대 HBM 공급 확대 공시"],
+        catalyst: "현재 보유 27주(평단 259,396원)와 결합해 $680 예산(4주 추매)으로 평단 인하 및 단기 스윙 1순위",
+        target_period: "1주~3주",
+        base_score: 95,
+        naver_url: "https://m.stock.naver.com/domestic/stock/005930/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/005930/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["005930"], current_price: 89500 }
+      }),
+      buildRecommendationItem({
+        code: "105560",
+        name: "KB금융",
+        sector: "금융/밸류업대장",
+        current_price: 158500,
+        change_pct: 1.28,
+        rsi_14: 45.4,
+        supply_trend: "외국인·연기금 5거래일 연속 순매수 유입",
+        live_notices: ["[공시확인] 기업가치 제고(밸류업) 이행 공시 및 대규모 자기주식 취득·소각 결정"],
+        catalyst: "$680(약 91만 원) 예산으로 5주 매수 가능 + 자사주 소각으로 하방 경직성 최고 수준",
+        target_period: "1주~4주",
+        base_score: 93,
+        naver_url: "https://m.stock.naver.com/domestic/stock/105560/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/105560/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["105560"], current_price: 76500 }
+      }),
+      buildRecommendationItem({
+        code: "035420",
+        name: "NAVER",
+        sector: "AI에이전트/플랫폼",
+        current_price: 183500,
+        change_pct: 0.82,
+        rsi_14: 39.2,
+        supply_trend: "기관(투신·연기금) 저점 매수 전환",
+        live_notices: ["[공시/실적] 분기 최대 매출 달성 및 AI 에이전트 상용화 생태계 확장"],
+        catalyst: "$680 예산으로 5주 매수 가능 + 단기 조정(RSI 39) 후 20일선 반등 노리는 단기 스윙 적합",
+        target_period: "1주~3주",
+        base_score: 91,
+        naver_url: "https://m.stock.naver.com/domestic/stock/035420/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/035420/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["035420"], current_price: 146500 }
+      }),
+      buildRecommendationItem({
+        code: "196170",
+        name: "알테오젠",
+        sector: "바이오/SC플랫폼",
+        current_price: 176500,
+        change_pct: 1.44,
+        rsi_14: 41.0,
+        supply_trend: "외국인·기관 동반 저가 매수세 유입",
+        live_notices: ["[공시확인] 글로벌 빅파마(MSD·AZ 등) 피하주사(SC) 기술수출 마일스톤 및 임상 공시"],
+        catalyst: "$680 예산으로 5주 매수 가능 + 단기 고점 대비 조정 완료 후 기술적 반등(+5~8%) 타점",
+        target_period: "1주~2주",
+        base_score: 90,
+        naver_url: "https://m.stock.naver.com/domestic/stock/196170/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/196170/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["196170"], current_price: 118500 }
+      }),
+      buildRecommendationItem({
+        code: "267260",
+        name: "HD현대일렉트릭",
+        sector: "AI전력망/변압기",
+        current_price: 421000,
+        change_pct: 1.81,
+        rsi_14: 42.1,
+        supply_trend: "외국인·연기금 순매수 지속",
+        live_notices: ["[공시확인] 북미 AI 데이터센터용 초고압 변압기 단일판매·공급계약 체결 공시"],
+        catalyst: "$680 예산으로 2주 매수 가능 + 수주 잔고 기반 확실한 실적 모멘텀 보유",
+        target_period: "2주~4주",
+        base_score: 89,
+        naver_url: "https://m.stock.naver.com/domestic/stock/267260/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/267260/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["267260"], current_price: 175000 }
+      }),
+      buildRecommendationItem({
+        code: "000270",
+        name: "기아",
+        sector: "자동차/밸류업",
+        current_price: 98500,
+        change_pct: 0.92,
+        rsi_14: 43.0,
+        supply_trend: "외국인·기관 동반 순매수 및 자사주 매입·소각 수급 유입",
+        live_notices: ["[공시/밸류업] 주주환원율 확대 및 하이브리드 글로벌 판매 호조 공시"],
+        catalyst: "$680(약 91만 원) 예산으로 9주 매수 가능 + 저PER 밸류업·배당 모멘텀 기반 단기 스윙 적합",
+        target_period: "1주~4주",
+        base_score: 89,
+        naver_url: "https://m.stock.naver.com/domestic/stock/000270/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/000270/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["000270"], current_price: 248500 }
+      }),
+      buildRecommendationItem({
+        code: "012450",
+        name: "한화에어로스페이스",
+        sector: "방산/우주",
+        current_price: 654000,
+        change_pct: 2.19,
+        rsi_14: 44.8,
+        supply_trend: "기관 연속 순매수 + 외국인 비중 유지",
+        live_notices: ["[공시확인] 대규모 방산 수출 단일판매·공급계약 체결 및 잠정실적 서프라이즈"],
+        catalyst: "$680 예산으로 1주 매수 가능 + 눌림목 지지 후 전고점 돌파 시도 구간",
+        target_period: "2주~4주",
+        base_score: 88,
+        naver_url: "https://m.stock.naver.com/domestic/stock/012450/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/012450/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["012450"], current_price: 238000 }
+      }),
+      buildRecommendationItem({
+        code: "000660",
+        name: "SK하이닉스",
+        sector: "AI반도체/HBM",
+        current_price: 1256000,
+        change_pct: 1.62,
+        rsi_14: 48.2,
+        supply_trend: "외국인 현·선물 동반 매집",
+        live_notices: ["[공시확인] HBM 매출 비중 확대 및 분기 영업이익 서프라이즈 공시"],
+        catalyst: "현재가 125.6만 원으로 $680(91만 원) 단독 매수는 불가(0주) — 기존 보유주 부분매도금 합산 시에만 스윙 가능",
+        target_period: "1주~3주",
+        base_score: 87,
+        naver_url: "https://m.stock.naver.com/domestic/stock/000660/total",
+        dart_url: "https://m.stock.naver.com/domestic/stock/000660/notice",
+        related_stock: { ...DEFAULT_RELATED_STOCK_MAP["000660"], current_price: 34500 }
+      })
+    ],
     recommendationMeta: null,
     holdingAnalysis: null,
-    lastExecutionResult: null
+    lastExecutionResult: null,
+    aiRecHistory: []
   };
 
   let appState = loadLocalState();
@@ -1534,6 +1787,12 @@
               code: normalizeStockCode(t?.code, t?.market || "KR")
             }));
           }
+          state.aiRecHistory = Array.isArray(state.aiRecHistory)
+            ? state.aiRecHistory.map((r) => ({
+                ...r,
+                code: normalizeStockCode(r?.code, r?.market || "KR")
+              }))
+            : [];
           return state;
         }
       }
@@ -1980,6 +2239,20 @@
           }
         }
       } catch (_) {}
+
+      try {
+        const scRes = await fetch("/api/ai-scorecard");
+        if (scRes.ok) {
+          const scData = await scRes.json();
+          if (scData && Array.isArray(scData.records)) {
+            appState.aiRecHistory = scData.records.map((r) => ({
+              ...r,
+              code: normalizeStockCode(r?.code, r?.market || "KR")
+            }));
+            saveLocalState();
+          }
+        }
+      } catch (_) {}
     }
 
     const badge = document.getElementById("connection-badge");
@@ -1995,6 +2268,7 @@
     renderDashboard();
     renderRebalanceSelector();
     renderTransactions();
+    renderAiScorecard();
   }
 
   function getTotalCashKrw() {
@@ -2436,7 +2710,7 @@ ${JSON.stringify(snapshots)}
   function renderDashboard() {
     const cfg = appState.config;
     const rate = Number(cfg.usd_krw_rate || 1338.5);
-    const availUsd = Number(cfg.available_usd ?? 0);
+    const availUsd = Number(cfg.available_usd ?? 680);
     const availKrwOnly = Number(cfg.available_krw ?? 0);
     const availKrw = getTotalCashKrw();
 
@@ -2638,7 +2912,7 @@ ${JSON.stringify(snapshots)}
     const remainQty = h.qty - sellQty;
     const cashFromSell = sellQty * h.current_price;
 
-    // 총 재매수 가용 현금 = 부분매도 현금 + 가용 예수금
+    // 총 재매수 가용 현금 = 부분매도 현금 + $680 예수금
     const totalSwingBudget = cashFromSell + seedInStockCurrency;
 
     // 2단계: 1차 저점 매수가 (KRX 호가단위 정확 반영)
@@ -2688,10 +2962,10 @@ ${JSON.stringify(snapshots)}
         </div>
       </div>
 
-      <!-- STEP 1: 부분 매도 + 가용 예수금 결합 -->
+      <!-- STEP 1: 부분 매도 + $680 시드 결합 -->
       <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-blue-400">STEP 1. 현금 확보 (부분 매도 + 가용 예수금)</span>
+          <span class="text-xs font-bold text-blue-400">STEP 1. 현금 확보 (부분 매도 + 예수금 $680)</span>
           <button onclick="quickRecordRebalanceTx('SELL', '${h.code}', '${h.name}', '${h.market}', ${h.current_price}, ${sellQty}, '리밸런싱 1단계 부분매도')"
             class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
             매도내역 기록
@@ -2701,7 +2975,7 @@ ${JSON.stringify(snapshots)}
           • 현재가(<b>${fmtNum(h.current_price, dec)}${unit}</b>)에 보유분의 ${sellPct}%인 <b>${fmtNum(sellQty)}주 매도</b> → <b>${fmtNum(cashFromSell, dec)}${unit}</b> 확보 (잔여 보유: ${fmtNum(remainQty)}주)
         </p>
         <p class="text-xs text-slate-300">
-          • 가용 예수금 <b>${fmtNum(seedInStockCurrency, dec)}${unit}</b> 합산 → 총 매수 가용 자금: <b class="text-amber-300">${fmtNum(totalSwingBudget, dec)}${unit}</b>
+          • 가용 예수금 <b>${fmtNum(seedInStockCurrency, dec)}${unit}($680)</b> 합산 → 총 매수 가용 자금: <b class="text-amber-300">${fmtNum(totalSwingBudget, dec)}${unit}</b>
         </p>
       </div>
 
@@ -2783,24 +3057,49 @@ ${JSON.stringify(snapshots)}
   // 4. 실시간 시세 동기화 엔진 (서버 API 연동 + 다중 프록시 + 2026.11 최신시세 보정)
   // =========================================================================
   const DEFAULT_GAS_PROXY_URL = "https://script.google.com/macros/s/AKfycbwyGg9Gi6-dyWGUtpyjFO1gUij6Do199tgeH1RB9G7VVMwDbQD41YCbpabR10g17kohwA/exec";
+  function getGasProxyCandidates() {
+    const rawList = [
+      (localStorage.getItem("GAS_PROXY_URL") || "").trim(),
+      (localStorage.getItem("SHEETS_SYNC_URL") || appState?.config?.sheets_sync_url || "").trim(),
+      DEFAULT_GAS_PROXY_URL
+    ];
+    const seen = new Set();
+    const out = [];
+    for (const u of rawList) {
+      if (u && !seen.has(u)) {
+        seen.add(u);
+        out.push(u);
+      }
+    }
+    return out;
+  }
+
   function getGasProxyUrl() {
-    const saved = (localStorage.getItem("GAS_PROXY_URL") || "").trim();
-    return saved || DEFAULT_GAS_PROXY_URL;
+    return getGasProxyCandidates()[0] || DEFAULT_GAS_PROXY_URL;
   }
 
   async function fetchViaCorsProxy(targetUrl) {
-    const gasUrl = getGasProxyUrl();
-    if (gasUrl) {
+    const gasCandidates = getGasProxyCandidates();
+    for (const gasUrl of gasCandidates) {
       try {
         const c0 = new AbortController();
-        const t0 = setTimeout(() => c0.abort(), 7000);
-        const r0 = await fetch(`${gasUrl}?url=${encodeURIComponent(targetUrl)}`, { signal: c0.signal });
+        const t0 = setTimeout(() => c0.abort(), 8000);
+        const r0 = await fetch(`${gasUrl}?url=${encodeURIComponent(targetUrl)}`, {
+          signal: c0.signal,
+          redirect: "follow"
+        });
         clearTimeout(t0);
-        if (r0.ok) return await r0.json();
+        if (r0.ok) {
+          const text = await r0.text();
+          try {
+            const parsed = JSON.parse(text);
+            if (parsed && parsed.error !== "PROXY_FETCH_FAILED") return parsed;
+          } catch (_) {}
+        }
       } catch (e) {}
     }
 
-    // file:// 환경(Origin: null)에서도 동작하는 AllOrigins JSON Wrapper 방식 우선 사용
+    // file:// 환경(Origin: null)에서도 동작하는 AllOrigins JSON Wrapper 방식 Fallback
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 4500);
@@ -2833,25 +3132,33 @@ ${JSON.stringify(snapshots)}
 
   let lastGasError = "";
   async function fetchTextViaCorsProxy(targetUrl) {
-    const gasUrl = getGasProxyUrl();
-    if (gasUrl) {
+    const gasCandidates = getGasProxyCandidates();
+    let errs = [];
+    for (const gasUrl of gasCandidates) {
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 15000);
+        const timer = setTimeout(() => controller.abort(), 12000);
         const res = await fetch(`${gasUrl}?url=${encodeURIComponent(targetUrl)}`, {
           signal: controller.signal,
           redirect: "follow"
         });
         clearTimeout(timer);
         if (res.ok) {
-          lastGasError = "";
-          return await res.text();
+          const txt = await res.text();
+          if (txt && !txt.includes('"error":"PROXY_FETCH_FAILED"')) {
+            lastGasError = "";
+            return txt;
+          }
+          errs.push("PROXY_FETCH_FAILED");
+        } else {
+          errs.push(`HTTP ${res.status}`);
         }
-        lastGasError = `HTTP ${res.status}`;
       } catch (e) {
-        lastGasError = e?.message || String(e);
+        errs.push(e?.message || String(e));
       }
-      return null; // GAS URL이 설정된 경우 느린 공용 프록시 대기 생략
+    }
+    if (errs.length > 0) {
+      lastGasError = errs[0];
     }
 
     try {
@@ -2869,21 +3176,83 @@ ${JSON.stringify(snapshots)}
     return null;
   }
 
-  async function fetchGoogleFinanceInBrowser(code, market = "KR") {
-    const kosdaqSet = new Set(["196170", "247540", "086520", "028300"]);
-    const candidates = market === "KR"
-      ? [kosdaqSet.has(code) ? `${code}:KOSDAQ` : `${code}:KRX`, kosdaqSet.has(code) ? `${code}:KRX` : `${code}:KOSDAQ`]
-      : [`${code}:NASDAQ`, `${code}:NYSE`];
-    const pat = market === "KR" ? /₩([0-9,]+)/ : /\$([0-9,]+\.[0-9]+)/;
+  function parseGoogleFinanceQuoteHtml(html, market = "KR") {
+    if (!html || typeof html !== "string") return 0;
+    const patterns = market === "KR"
+      ? [
+          /₩\s*([0-9,]+(?:\.[0-9]+)?)/,
+          /KRW\s*([0-9,]+(?:\.[0-9]+)?)/i,
+          /data-last-price="([0-9,]+(?:\.[0-9]+)?)"/i
+        ]
+      : [
+          /\$\s*([0-9,]+\.[0-9]+)/,
+          /USD\s*([0-9,]+\.[0-9]+)/i,
+          /data-last-price="([0-9,]+(?:\.[0-9]+)?)"/i
+        ];
+    for (const pat of patterns) {
+      const m = html.match(pat);
+      if (m && m[1]) {
+        const val = Number(m[1].replace(/,/g, ""));
+        if (Number.isFinite(val) && val > 0) return val;
+      }
+    }
+    return 0;
+  }
 
-    for (const sym of candidates) {
-      const html = await fetchTextViaCorsProxy(`https://www.google.com/finance/quote/${sym}`);
-      if (html) {
-        const m = html.match(pat);
-        if (m && m[1]) {
-          const val = Number(m[1].replace(/,/g, ""));
-          if (val > 0) return val;
+  let _gfinConsentDetectedUntil = 0;
+
+  function parseYahooQuotePrice(payload) {
+    const res0 = payload?.chart?.result?.[0];
+    if (!res0 || typeof res0 !== "object") return 0;
+    const reg = Number(res0?.meta?.regularMarketPrice || 0);
+    if (Number.isFinite(reg) && reg > 0) return reg;
+    const closes = res0?.indicators?.quote?.[0]?.close;
+    if (Array.isArray(closes)) {
+      for (let i = closes.length - 1; i >= 0; i--) {
+        const v = Number(closes[i]);
+        if (Number.isFinite(v) && v > 0) return v;
+      }
+    }
+    return 0;
+  }
+
+  async function fetchGoogleFinanceInBrowser(code, market = "KR") {
+    const normMkt = String(market || "KR").trim().toUpperCase() === "US" ? "US" : "KR";
+    const normCode = normalizeStockCode(code, normMkt);
+    const kosdaqSet = new Set(["196170", "247540", "086520", "028300"]);
+    const candidates = normMkt === "KR"
+      ? [kosdaqSet.has(normCode) ? `${normCode}:KOSDAQ` : `${normCode}:KRX`, kosdaqSet.has(normCode) ? `${normCode}:KRX` : `${normCode}:KOSDAQ`]
+      : [`${normCode}:NASDAQ`, `${normCode}:NYSE`];
+
+    if (Date.now() > _gfinConsentDetectedUntil) {
+      for (const sym of candidates) {
+        const html = await fetchTextViaCorsProxy(`https://www.google.com/finance/quote/${sym}`);
+        if (html && (html.includes("consent.google.com") || html.includes("Before you continue to Google"))) {
+          _gfinConsentDetectedUntil = Date.now() + 5 * 60 * 1000;
+          break;
         }
+        const val = parseGoogleFinanceQuoteHtml(html, normMkt);
+        if (val > 0) return val;
+      }
+    }
+
+    if (normMkt === "KR" && /^\d{6}$/.test(normCode)) {
+      const basic = await fetchViaCorsProxy(`https://m.stock.naver.com/api/stock/${encodeURIComponent(normCode)}/basic`);
+      const rawClose = basic?.closePrice || basic?.nowValue || basic?.stckPrpr || "";
+      if (rawClose !== "") {
+        const val = Number(String(rawClose).replace(/,/g, "").trim());
+        if (Number.isFinite(val) && val > 0) return val;
+      }
+    }
+
+    const yahooSyms = normMkt === "US"
+      ? [normCode]
+      : (kosdaqSet.has(normCode) ? [`${normCode}.KQ`, `${normCode}.KS`] : [`${normCode}.KS`, `${normCode}.KQ`]);
+    for (const ySym of yahooSyms) {
+      const yPayload = await fetchViaCorsProxy(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?range=5d&interval=1d`);
+      const yPrice = parseYahooQuotePrice(yPayload);
+      if (yPrice > 0) {
+        return normMkt === "US" ? Number(yPrice.toFixed(2)) : Math.round(yPrice);
       }
     }
     return 0;
@@ -2925,15 +3294,16 @@ ${JSON.stringify(snapshots)}
       isServerConnected = false;
     }
 
-    // 2차: 서버 없이 단독 실행 시 실시간 환율(open.er-api.com) + Google Finance 병렬 조회
-    let liveHits = 0;
+    // 2차: 서버 없이 단독 실행 시 실시간 환율(open.er-api.com) + Google Finance / 네이버 / 야후 순차 조회
+    let rateUpdated = false;
+    let stockHits = 0;
     try {
       const rRate = await fetch("https://open.er-api.com/v6/latest/USD");
       if (rRate.ok) {
         const dRate = await rRate.json();
         if (dRate?.rates?.KRW > 900) {
           appState.config.usd_krw_rate = Math.round(dRate.rates.KRW * 10) / 10;
-          liveHits++;
+          rateUpdated = true;
         }
       }
     } catch (e) {}
@@ -2941,11 +3311,14 @@ ${JSON.stringify(snapshots)}
     const liveMap = { ...LATEST_MARKET_PRICES_2026 };
     const verifiedLivePrices = {};
     const allCodesToFetch = new Map();
-    appState.holdings.forEach((h) => allCodesToFetch.set(String(h.code || "").trim().toUpperCase(), h.market));
+    appState.holdings.forEach((h) => {
+      const mkt = String(h.market || "KR").trim().toUpperCase() === "US" ? "US" : "KR";
+      allCodesToFetch.set(normalizeStockCode(h.code, mkt), mkt);
+    });
     appState.recommendations.forEach((r) => {
-      const mc = String(r?.code || "").trim().toUpperCase();
+      const mc = normalizeStockCode(r?.code, "KR");
       if (mc) allCodesToFetch.set(mc, "KR");
-      const rc = String(r?.related_stock?.code || "").trim().toUpperCase();
+      const rc = normalizeStockCode(r?.related_stock?.code, "KR");
       if (rc) allCodesToFetch.set(rc, "KR");
     });
 
@@ -2959,7 +3332,7 @@ ${JSON.stringify(snapshots)}
           if (gp > 0) {
             liveMap[code] = { ...(liveMap[code] || {}), price: gp };
             verifiedLivePrices[code] = gp;
-            liveHits++;
+            stockHits++;
           }
         })
       );
@@ -2967,7 +3340,8 @@ ${JSON.stringify(snapshots)}
 
     // 보유 종목(자산/종목 탭) 현재가 일괄 업데이트
     appState.holdings.forEach((h) => {
-      const code = (h.code || "").trim().toUpperCase();
+      const mkt = String(h.market || "KR").trim().toUpperCase() === "US" ? "US" : "KR";
+      const code = normalizeStockCode(h.code, mkt);
       if (liveMap[code] && liveMap[code].price > 0) {
         h.current_price = liveMap[code].price;
       }
@@ -3006,15 +3380,15 @@ ${JSON.stringify(snapshots)}
 
     if (icon) icon.classList.remove("fa-spin");
     if (!silent) {
-      if (liveHits > 1) {
+      if (stockHits > 0) {
         showToast(
-          `✅ 총 ${liveHits - 1}개 종목 + 환율 실시간 시세 반영 완료! (삼성전자 ${fmtNum(liveMap["005930"].price)}원 · SK하이닉스 ${fmtNum(liveMap["000660"].price)}원 · NVDA $${liveMap["NVDA"]?.price})`
+          `✅ 총 ${stockHits}개 종목${rateUpdated ? ` + 환율(${fmtNum(appState.config.usd_krw_rate, 1)}원)` : ""} 실시간 시세 반영 완료!`
         );
       } else {
-        const gasSet = !!(localStorage.getItem("GAS_PROXY_URL") || "").trim();
+        const gasSet = !!(localStorage.getItem("GAS_PROXY_URL") || localStorage.getItem("SHEETS_SYNC_URL") || "").trim();
         showToast(
           gasSet
-            ? `⚠️ 시세 서버(Apps Script) 응답 오류: ${lastGasError || "배포 권한이 '모든 사용자(Anyone)'로 설정되었는지 확인해 주세요."}`
+            ? `⚠️ 시세 서버(Apps Script) 응답 오류: ${lastGasError || "Google Finance/네이버/야후 시세 파싱 실패 (GitHub Pages 최신 deploy/index.html 반영 및 Apps Script URL 확인 필요)"}`
             : `⚠️ 현재 네트워크에서 브라우저 단독 시세 프록시가 차단되었습니다. ⚙ 설정에서 Google Apps Script URL을 등록하거나 [run_server.bat]을 이용해 주세요.`
         );
       }
@@ -3694,7 +4068,13 @@ ${JSON.stringify(snapshots)}
           if (dartKey) appState.config.dart_api_key = dartKey;
           saveLocalState();
           renderRecommendations();
-          showToast(`🎉 Gemini AI 미보유 Top ${appState.recommendations.length} (+ 연관주 1:1 페어링) 분석 완료!`);
+          await recordRecommendationsToScorecard(
+            appState.recommendations,
+            appState.recommendationMeta.as_of_date,
+            "AI추천(서버)",
+            true
+          );
+          showToast(`🎉 Gemini AI 미보유 Top ${appState.recommendations.length} (+ 연관주 1:1 페어링) 분석 및 주간 성과 추적 등록 완료!`);
           return;
         } catch (netErr) {
           clearTimeout(sTimer);
@@ -3831,6 +4211,12 @@ ${JSON.stringify((scanData.non_held_candidates || []).slice(0, 12), null, 2)}
         if (dartKey) appState.config.dart_api_key = dartKey;
         saveLocalState();
         renderRecommendations();
+        await recordRecommendationsToScorecard(
+          appState.recommendations,
+          asOfDate,
+          "AI추천(단독)",
+          true
+        );
 
         const verifiedCount = Object.keys(relatedVerifiedPriceMap).length;
         if (scanData.scan_meta?.used_fallback) {
@@ -3915,7 +4301,7 @@ ${JSON.stringify((scanData.non_held_candidates || []).slice(0, 12), null, 2)}
     container.innerHTML = "";
 
     const cfg = appState.config;
-    const availUsd = Number(cfg.available_usd ?? 0);
+    const availUsd = Number(cfg.available_usd ?? 680);
     const availKrwOnly = Number(cfg.available_krw ?? 0);
     const availKrw = getTotalCashKrw();
 
@@ -3947,6 +4333,7 @@ ${JSON.stringify((scanData.non_held_candidates || []).slice(0, 12), null, 2)}
 
     lastRenderedRecommendations = displayList;
     renderScanMetaBanner(displayList.length, allNormalized.length);
+    renderAiScorecard();
 
     if (displayList.length === 0) {
       container.innerHTML = `
@@ -3967,7 +4354,7 @@ ${JSON.stringify((scanData.non_held_candidates || []).slice(0, 12), null, 2)}
     }
 
     displayList.forEach((item, idx) => {
-      // 1차 저점매수가 기준 가용 예산 내 매수 가능 정수 수량
+      // 1차 저점매수가 기준 $680 예산 내 매수 가능 정수 수량
       const maxQty = item.entry_1 > 0 ? Math.floor(availKrw / item.entry_1) : 0;
       const reqBudget = maxQty * item.entry_1;
       const leftover = availKrw - reqBudget;
@@ -4152,7 +4539,7 @@ ${JSON.stringify((scanData.non_held_candidates || []).slice(0, 12), null, 2)}
           </div>
         </div>
 
-        <!-- 가용 예산 적용 시 매수가능 수량 & 정확 계산 박스 -->
+        <!-- $680 예산 적용 시 매수가능 수량 & 정확 계산 박스 -->
         ${budgetBadgeHtml}
 
         <div class="flex flex-wrap gap-1.5 pt-1">
@@ -5551,8 +5938,8 @@ ${JSON.stringify({
   }
 
   function openConfigModal() {
-    document.getElementById("cfg-principal").value = Math.round(appState.config.initial_principal_krw || 0);
-    document.getElementById("cfg-usd").value = appState.config.available_usd ?? 0;
+    document.getElementById("cfg-principal").value = Math.round(appState.config.initial_principal_krw || 37282682);
+    document.getElementById("cfg-usd").value = appState.config.available_usd ?? 680;
     document.getElementById("cfg-krw").value = Math.round(appState.config.available_krw ?? 0);
     document.getElementById("cfg-rate").value = appState.config.usd_krw_rate ?? 1335.9;
     const gasEl = document.getElementById("cfg-gas-url");
@@ -5612,8 +5999,8 @@ ${JSON.stringify({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            initial_principal_krw: Number(appState.config.initial_principal_krw || 0),
-            available_usd: Number(appState.config.available_usd ?? 0),
+            initial_principal_krw: Number(appState.config.initial_principal_krw || 37282682),
+            available_usd: Number(appState.config.available_usd ?? 680),
             available_krw: Number(appState.config.available_krw ?? 0),
             usd_krw_rate: Number(appState.config.usd_krw_rate ?? 1338.5),
             dart_api_key: val
@@ -5675,7 +6062,7 @@ ${JSON.stringify({
       renderRecommendations();
     }
     closeConfigModal();
-    showToast("최초 투자원금 및 예수금 설정이 저장되었습니다.");
+    showToast("최초 투자원금 및 예수금($680) 설정이 저장되었습니다.");
     triggerAutoCloudSync("config");
   }
 
@@ -6531,7 +6918,7 @@ ${JSON.stringify({
   function buildLocalSheetsPayload(deviceLabel = "web-client") {
     const cfg = appState?.config || {};
     const safeConfig = {
-      initial_principal_krw: Number(cfg.initial_principal_krw ?? 0),
+      initial_principal_krw: Number(cfg.initial_principal_krw ?? 37282682),
       available_usd: Number(cfg.available_usd ?? 0),
       available_krw: Number(cfg.available_krw ?? 0),
       usd_krw_rate: Number(cfg.usd_krw_rate ?? 1338.5),
@@ -6553,7 +6940,10 @@ ${JSON.stringify({
       holdingAnalysis: appState?.holdingAnalysis ? JSON.parse(JSON.stringify(appState.holdingAnalysis)) : null,
       lastExecutionResult: appState?.lastExecutionResult ? JSON.parse(JSON.stringify(appState.lastExecutionResult)) : null,
       recommendations: Array.isArray(appState?.recommendations) ? JSON.parse(JSON.stringify(appState.recommendations)) : null,
-      recommendationMeta: appState?.recommendationMeta ? JSON.parse(JSON.stringify(appState.recommendationMeta)) : null
+      recommendationMeta: appState?.recommendationMeta ? JSON.parse(JSON.stringify(appState.recommendationMeta)) : null,
+      aiRecHistory: Array.isArray(appState?.aiRecHistory)
+        ? appState.aiRecHistory.slice(0, 100).map((r) => ({ ...JSON.parse(JSON.stringify(r)), code: normalizeStockCode(r?.code, r?.market || "KR") }))
+        : []
     };
   }
 
@@ -6600,8 +6990,8 @@ ${JSON.stringify({
 
     appState.config = {
       ...(appState.config || {}),
-      initial_principal_krw: Number(remoteCfg.initial_principal_krw ?? appState?.config?.initial_principal_krw ?? 0),
-      available_usd: Number(remoteCfg.available_usd ?? appState?.config?.available_usd ?? 0),
+      initial_principal_krw: Number(remoteCfg.initial_principal_krw ?? appState?.config?.initial_principal_krw ?? 37282682),
+      available_usd: Number(remoteCfg.available_usd ?? appState?.config?.available_usd ?? 680),
       available_krw: Number(remoteCfg.available_krw ?? appState?.config?.available_krw ?? 0),
       usd_krw_rate: Number(remoteCfg.usd_krw_rate ?? appState?.config?.usd_krw_rate ?? 1338.5),
       target_loss_pct: Number(remoteCfg.target_loss_pct ?? appState?.config?.target_loss_pct ?? -33.0),
@@ -6625,6 +7015,12 @@ ${JSON.stringify({
     if (payload.recommendationMeta && typeof payload.recommendationMeta === "object") {
       appState.recommendationMeta = payload.recommendationMeta;
     }
+    if (Array.isArray(payload.aiRecHistory)) {
+      appState.aiRecHistory = payload.aiRecHistory.map((r) => ({
+        ...r,
+        code: normalizeStockCode(r?.code, r?.market || "KR")
+      }));
+    }
 
     const syncedAt = String(payload.updated_at || getLocalDateTimeStr());
     saveSheetsSyncSettings({ lastSyncedAt: syncedAt });
@@ -6632,6 +7028,7 @@ ${JSON.stringify({
     renderDashboard();
     renderRebalanceSelector();
     renderRecommendations();
+    renderAiScorecard();
     renderTransactions();
     renderLastExecutionBanner();
     return {
@@ -6965,6 +7362,636 @@ ${JSON.stringify({
     prompt("아래 코드를 전체 선택(Ctrl+A) 후 복사하세요:", text);
   }
 
+  // =========================================================================
+  // 6. AI 추천 주간 모의투자 & 수익률 통계 (서버 + 단독 100% 패리티)
+  // =========================================================================
+  let aiScorecardRange = "7D";
+
+  function _scParseIsoUtcMs(dateStr, fallbackMs = null) {
+    const m = String(dateStr || "").trim().slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return fallbackMs !== null ? fallbackMs : Date.now();
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function _scFmtUtcDate(ms) {
+    const d = new Date(ms);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function evaluateAiRecRecordLocal(rec, candles, livePrice = null, todayStr = null) {
+    const out = { ...(rec || {}) };
+    const todayClean = String(todayStr || getLocalDateStr()).slice(0, 10);
+    const todayMs = _scParseIsoUtcMs(todayClean);
+
+    const market = String(out.market || "KR").trim().toUpperCase() === "US" ? "US" : "KR";
+    out.market = market;
+    out.code = normalizeStockCode(out.code, market);
+
+    const recDateStr = String(out.rec_date || todayClean).slice(0, 10);
+    const recMs = _scParseIsoUtcMs(recDateStr, todayMs);
+    const recEndStr = _scFmtUtcDate(recMs + 7 * 86400000);
+    const daysElapsed = Math.max(0, Math.floor((todayMs - recMs) / 86400000));
+
+    const recPrice = Number(out.rec_price || 0) || 0;
+    const entryPrice = Number(out.entry_price || 0) || 0;
+    const targetPrice = Number(out.target_price || 0) || 0;
+    const stopPrice = Number(out.stop_price || 0) || 0;
+    const basePrice = entryPrice > 0 ? entryPrice : recPrice;
+
+    if (basePrice <= 0) {
+      out.status = daysElapsed < 7 ? "TRACKING" : "COMPLETED_7D";
+      out.sim_return_pct = 0;
+      out.raw_return_pct = 0;
+      return out;
+    }
+
+    const winCandles = (Array.isArray(candles) ? candles : [])
+      .filter((c) => c && typeof c === "object")
+      .map((c) => ({
+        date: String(c.date || "").slice(0, 10),
+        high: Number(c.high || 0) || 0,
+        low: Number(c.low || 0) || 0,
+        close: Number(c.close || 0) || 0
+      }))
+      .filter((c) => c.date && c.date >= recDateStr && c.date <= recEndStr)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const highs = winCandles.filter((c) => c.high > 0).map((c) => c.high);
+    const lows = winCandles.filter((c) => c.low > 0).map((c) => c.low);
+    const lp = Number(livePrice || 0) || 0;
+    if (lp > 0 && daysElapsed <= 7) {
+      highs.push(lp);
+      lows.push(lp);
+    }
+
+    const weekHigh = highs.length ? Math.max(...highs) : (Number(out.week_high || 0) || basePrice);
+    const weekLow = lows.length ? Math.min(...lows) : (Number(out.week_low || 0) || basePrice);
+
+    let status = "TRACKING";
+    let evalPrice = 0;
+    let evalDate = "";
+
+    for (const c of winCandles) {
+      if (stopPrice > 0 && c.low > 0 && c.low <= stopPrice) {
+        status = "STOP_HIT";
+        evalPrice = stopPrice;
+        evalDate = c.date;
+        break;
+      }
+      if (targetPrice > 0 && c.high > 0 && c.high >= targetPrice) {
+        status = "TARGET_HIT";
+        evalPrice = targetPrice;
+        evalDate = c.date;
+        break;
+      }
+    }
+
+    const lastCandle = winCandles.length ? winCandles[winCandles.length - 1] : null;
+    const lastClose = lastCandle && lastCandle.close > 0 ? lastCandle.close : 0;
+    const lastDate = lastCandle ? lastCandle.date : recDateStr;
+
+    if (status === "TRACKING") {
+      if (daysElapsed >= 7) {
+        status = "COMPLETED_7D";
+        if (lastClose > 0) {
+          evalPrice = lastClose;
+          evalDate = lastDate;
+        } else if (lp > 0) {
+          evalPrice = lp;
+          evalDate = todayClean;
+        } else {
+          evalPrice = Number(out.eval_price || 0) || basePrice;
+          evalDate = String(out.eval_date || recEndStr);
+        }
+      } else if (lp > 0) {
+        evalPrice = lp;
+        evalDate = todayClean;
+      } else if (lastClose > 0) {
+        evalPrice = lastClose;
+        evalDate = lastDate;
+      } else {
+        evalPrice = Number(out.eval_price || 0) || basePrice;
+        evalDate = String(out.eval_date || recDateStr);
+      }
+    }
+
+    const rawRef = (daysElapsed < 7 && lp > 0) ? lp : (lastClose > 0 ? lastClose : evalPrice);
+    const simRet = (basePrice > 0 && evalPrice > 0) ? Number((((evalPrice - basePrice) / basePrice) * 100).toFixed(2)) : 0;
+    const rawRet = (recPrice > 0 && rawRef > 0) ? Number((((rawRef - recPrice) / recPrice) * 100).toFixed(2)) : 0;
+
+    out.eval_price = market === "US" ? Number(evalPrice.toFixed(2)) : Math.round(evalPrice);
+    out.eval_date = evalDate;
+    out.week_high = market === "US" ? Number(weekHigh.toFixed(2)) : Math.round(weekHigh);
+    out.week_low = market === "US" ? Number(weekLow.toFixed(2)) : Math.round(weekLow);
+    out.status = status;
+    out.sim_return_pct = simRet;
+    out.raw_return_pct = rawRet;
+    return out;
+  }
+
+  function computeAiScorecardStatsLocal(records, windowDays = null, perPickKrw = 1000000, todayStr = null) {
+    const todayClean = String(todayStr || getLocalDateStr()).slice(0, 10);
+    const todayMs = _scParseIsoUtcMs(todayClean);
+    const cutoffStr = windowDays ? _scFmtUtcDate(todayMs - windowDays * 86400000) : null;
+
+    const filtered = (Array.isArray(records) ? records : []).filter((r) => {
+      if (!r || typeof r !== "object") return false;
+      const rDate = String(r.rec_date || "").slice(0, 10);
+      return !cutoffStr || rDate >= cutoffStr;
+    });
+
+    let winCount = 0;
+    let lossCount = 0;
+    let flatCount = 0;
+    let targetHitCount = 0;
+    let stopHitCount = 0;
+    let trackingCount = 0;
+    let completedCount = 0;
+    const returns = [];
+    const bucketsMap = {};
+
+    filtered.forEach((r) => {
+      const ret = Number(r.sim_return_pct || 0) || 0;
+      const st = String(r.status || "TRACKING").toUpperCase();
+      returns.push(ret);
+      if (ret > 0) winCount += 1;
+      else if (ret < 0) lossCount += 1;
+      else flatCount += 1;
+
+      if (st === "TARGET_HIT") targetHitCount += 1;
+      else if (st === "STOP_HIT") stopHitCount += 1;
+      else if (st === "COMPLETED_7D") completedCount += 1;
+      else trackingCount += 1;
+
+      const rMs = _scParseIsoUtcMs(String(r.rec_date || "").slice(0, 10), todayMs);
+      const mondayOffset = (new Date(rMs).getUTCDay() + 6) % 7;
+      const wkStartMs = rMs - mondayOffset * 86400000;
+      const wkEndMs = wkStartMs + 6 * 86400000;
+      const wkKey = _scFmtUtcDate(wkStartMs);
+      if (!bucketsMap[wkKey]) {
+        const sD = new Date(wkStartMs);
+        const eD = new Date(wkEndMs);
+        bucketsMap[wkKey] = {
+          week_start: wkKey,
+          label: `${String(sD.getUTCMonth() + 1).padStart(2, "0")}/${String(sD.getUTCDate()).padStart(2, "0")}~${String(eD.getUTCMonth() + 1).padStart(2, "0")}/${String(eD.getUTCDate()).padStart(2, "0")}`,
+          returns: [],
+          wins: 0
+        };
+      }
+      bucketsMap[wkKey].returns.push(ret);
+      if (ret > 0) bucketsMap[wkKey].wins += 1;
+    });
+
+    const totalCount = filtered.length;
+    const winRatePct = totalCount > 0 ? Number(((winCount / totalCount) * 100).toFixed(1)) : 0;
+    const sumRet = returns.reduce((acc, v) => acc + v, 0);
+    const avgReturnPct = totalCount > 0 ? Number((sumRet / totalCount).toFixed(2)) : 0;
+    const totalSimInvestKrw = totalCount * perPickKrw;
+    const totalSimPnlKrw = Math.round(returns.reduce((acc, v) => acc + (v / 100) * perPickKrw, 0));
+
+    const weeklyBuckets = Object.keys(bucketsMap)
+      .sort()
+      .reverse()
+      .slice(0, 4)
+      .map((k) => {
+        const b = bucketsMap[k];
+        const cnt = b.returns.length;
+        const sumB = b.returns.reduce((a, v) => a + v, 0);
+        return {
+          week_start: b.week_start,
+          label: b.label,
+          count: cnt,
+          win_rate_pct: cnt > 0 ? Number(((b.wins / cnt) * 100).toFixed(1)) : 0,
+          avg_return_pct: cnt > 0 ? Number((sumB / cnt).toFixed(2)) : 0
+        };
+      })
+      .reverse();
+
+    return {
+      total_count: totalCount,
+      win_count: winCount,
+      loss_count: lossCount,
+      flat_count: flatCount,
+      target_hit_count: targetHitCount,
+      stop_hit_count: stopHitCount,
+      tracking_count: trackingCount,
+      completed_count: completedCount,
+      win_rate_pct: winRatePct,
+      avg_return_pct: avgReturnPct,
+      total_sim_invest_krw: totalSimInvestKrw,
+      total_sim_pnl_krw: totalSimPnlKrw,
+      weekly_buckets: weeklyBuckets,
+      filtered_records: filtered
+    };
+  }
+
+  function setAiScorecardRange(rangeKey = "7D") {
+    aiScorecardRange = ["7D", "30D", "ALL"].includes(rangeKey) ? rangeKey : "7D";
+    document.querySelectorAll("[data-sc-range]").forEach((btn) => {
+      const active = btn.getAttribute("data-sc-range") === aiScorecardRange;
+      btn.className = active
+        ? "px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white"
+        : "px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-400";
+    });
+    renderAiScorecard();
+  }
+
+  function renderAiScorecard() {
+    const listEl = document.getElementById("sc-history-list");
+    if (!listEl) return;
+
+    const history = Array.isArray(appState?.aiRecHistory) ? appState.aiRecHistory : [];
+    const windowDays = aiScorecardRange === "7D" ? 7 : (aiScorecardRange === "30D" ? 30 : null);
+    const stats = computeAiScorecardStatsLocal(history, windowDays);
+
+    const countEl = document.getElementById("sc-summary-count");
+    if (countEl) {
+      countEl.textContent = `기간 내 ${stats.total_count}건 · 누적 ${history.length}건`;
+    }
+
+    const avgEl = document.getElementById("sc-kpi-avg");
+    if (avgEl) {
+      const s = stats.avg_return_pct >= 0 ? "+" : "";
+      avgEl.textContent = `${s}${stats.avg_return_pct.toFixed(2)}%`;
+      avgEl.className = `text-sm font-extrabold mt-0.5 tabular-nums ${stats.avg_return_pct > 0 ? "kr-up" : (stats.avg_return_pct < 0 ? "kr-down" : "text-slate-200")}`;
+    }
+
+    const wrEl = document.getElementById("sc-kpi-winrate");
+    if (wrEl) wrEl.textContent = `${stats.win_rate_pct.toFixed(1)}%`;
+    const wlEl = document.getElementById("sc-kpi-wl");
+    if (wlEl) wlEl.textContent = `${stats.win_count}승 ${stats.loss_count}패${stats.flat_count > 0 ? ` · ${stats.flat_count}보합` : ""}`;
+
+    const hitsEl = document.getElementById("sc-kpi-hits");
+    if (hitsEl) hitsEl.textContent = `🎯 ${stats.target_hit_count} / 🛑 ${stats.stop_hit_count}`;
+    const stEl = document.getElementById("sc-kpi-status");
+    if (stEl) stEl.textContent = `진행 ${stats.tracking_count} · 완료 ${stats.completed_count}`;
+
+    const pnlEl = document.getElementById("sc-kpi-pnl");
+    if (pnlEl) {
+      const pSign = stats.total_sim_pnl_krw > 0 ? "+" : "";
+      pnlEl.textContent = `${pSign}${fmtNum(stats.total_sim_pnl_krw)}원`;
+      pnlEl.className = `text-sm font-extrabold mt-0.5 tabular-nums ${stats.total_sim_pnl_krw > 0 ? "kr-up" : (stats.total_sim_pnl_krw < 0 ? "kr-down" : "text-slate-200")}`;
+    }
+
+    const barsEl = document.getElementById("sc-weekly-bars");
+    if (barsEl) {
+      if (stats.weekly_buckets.length > 0) {
+        const maxAbs = Math.max(5, ...stats.weekly_buckets.map((b) => Math.abs(b.avg_return_pct)));
+        barsEl.classList.remove("hidden");
+        barsEl.innerHTML = `
+          <div class="text-[11px] font-bold text-slate-300 mb-1">주차별 AI 추천 평균 수익률 (최근 4주)</div>
+          ${stats.weekly_buckets.map((b) => {
+            const up = b.avg_return_pct >= 0;
+            const widthPct = Math.max(6, Math.min(100, Math.round((Math.abs(b.avg_return_pct) / maxAbs) * 100)));
+            return `
+              <div class="grid grid-cols-12 items-center gap-2 text-[10.5px]">
+                <span class="col-span-4 text-slate-300 tabular-nums truncate">${escapeHtml(b.label)} (${b.count})</span>
+                <div class="col-span-5 h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${up ? "bg-rose-500" : "bg-blue-500"}" style="width:${widthPct}%"></div>
+                </div>
+                <span class="col-span-3 text-right font-bold tabular-nums ${up ? "kr-up" : "kr-down"}">${up ? "+" : ""}${b.avg_return_pct.toFixed(1)}%</span>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else {
+        barsEl.classList.add("hidden");
+        barsEl.innerHTML = "";
+      }
+    }
+
+    const records = stats.filtered_records || [];
+    if (records.length === 0) {
+      listEl.innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400 text-center leading-relaxed">
+          아직 기록된 AI 추천 성과가 없습니다.<br/>
+          위 <b>[AI 분석 실행]</b> 또는 <b>[+ 현재 추천 기록]</b>을 누르면 오늘 추천가·목표가·손절가가 자동 기록되어 일주일간 수익률을 추적합니다.
+        </div>
+      `;
+      return;
+    }
+
+    const todayClean = getLocalDateStr();
+    const todayMs = _scParseIsoUtcMs(todayClean);
+    listEl.innerHTML = records.slice(0, 20).map((r) => {
+      const isUS = String(r.market || "KR").toUpperCase() === "US";
+      const dec = isUS ? 2 : 0;
+      const unit = isUS ? "$" : "원";
+      const pre = isUS ? "$" : "";
+      const post = isUS ? "" : "원";
+      const baseP = Number(r.entry_price || r.rec_price || 0);
+      const evalP = Number(r.eval_price || baseP);
+      const ret = Number(r.sim_return_pct || 0);
+      const up = ret > 0;
+      const down = ret < 0;
+      const retClass = up ? "kr-up" : (down ? "kr-down" : "text-slate-300");
+
+      const recMs = _scParseIsoUtcMs(String(r.rec_date || todayClean).slice(0, 10), todayMs);
+      const dDay = Math.min(7, Math.max(0, Math.floor((todayMs - recMs) / 86400000)));
+      const st = String(r.status || "TRACKING").toUpperCase();
+      let badgeHtml = `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 border border-sky-500/30 text-sky-300 text-[10px] font-semibold">⏳ D+${dDay} 진행</span>`;
+      if (st === "TARGET_HIT") {
+        badgeHtml = `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[10px] font-semibold">🎯 목표달성</span>`;
+      } else if (st === "STOP_HIT") {
+        badgeHtml = `<span class="px-1.5 py-0.5 rounded bg-blue-500/20 border border-blue-500/30 text-blue-300 text-[10px] font-semibold">🛑 손절도달</span>`;
+      } else if (st === "COMPLETED_7D") {
+        badgeHtml = `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">✅ 7일완료</span>`;
+      }
+
+      const chartArg = escapeHtml(JSON.stringify({
+        code: normalizeStockCode(r.code, r.market || "KR"),
+        name: String(r.name || r.code || "").trim(),
+        market: r.market || "KR",
+        overlayLevels: {
+          entry_1: Number(r.entry_price || r.rec_price || 0) || undefined,
+          target_1: Number(r.target_price || 0) || undefined,
+          stop_loss: Number(r.stop_price || 0) || undefined
+        }
+      }));
+      const delKey = r.id != null ? String(r.id) : `${String(r.rec_date || "").slice(0, 10)}:${normalizeStockCode(r.code, r.market || "KR")}`;
+
+      return `
+        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-1.5 flex-wrap">
+              ${badgeHtml}
+              <span class="font-bold text-white truncate">${escapeHtml(r.name || r.code)}</span>
+              <span class="text-slate-400 tabular-nums">${escapeHtml(normalizeStockCode(r.code, r.market || "KR"))}</span>
+              <span class="text-[10px] text-slate-500 tabular-nums">${escapeHtml(String(r.rec_date || "").slice(0, 10))}</span>
+            </div>
+            <div class="font-extrabold text-xs tabular-nums ${retClass} shrink-0">${ret > 0 ? "+" : ""}${ret.toFixed(2)}%</div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-300">
+            <span class="tabular-nums">
+              추천가 <b>${pre}${fmtNum(baseP, dec)}${post}</b> → 평가 <b>${pre}${fmtNum(evalP, dec)}${post}</b>
+              <span class="text-slate-500">(목표 ${pre}${fmtNum(r.target_price, dec)}${unit} / 손절 ${pre}${fmtNum(r.stop_price, dec)}${unit})</span>
+            </span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openStockChartModal(${chartArg})" class="px-2 py-0.5 rounded bg-sky-600/20 border border-sky-500/30 text-sky-300 text-[10px] font-semibold">차트</button>
+              <button type="button" onclick="deleteAiScorecardItem('${escapeHtml(delKey).replace(/'/g, "\\'")}')" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-[10px]">삭제</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function recordRecommendationsToScorecard(recs, asOfDate = null, source = "AI추천", silent = false) {
+    const recDate = String(asOfDate || getLocalDateStr()).slice(0, 10);
+    const items = (Array.isArray(recs) ? recs : [])
+      .filter((r) => r && r.code)
+      .map((r) => {
+        const market = String(r.market || "KR").trim().toUpperCase() === "US" ? "US" : "KR";
+        const code = normalizeStockCode(r.code, market);
+        const curP = Number(r.current_price || 0) || 0;
+        const entP = Number(r.entry_1 || curP) || curP;
+        return {
+          rec_date: recDate,
+          code,
+          name: String(r.name || code).trim(),
+          market,
+          source,
+          rec_price: curP,
+          entry_price: entP,
+          target_price: Number(r.target_1 || 0) || 0,
+          stop_price: Number(r.stop_loss || 0) || 0
+        };
+      })
+      .filter((x) => x.code && (x.rec_price > 0 || x.entry_price > 0));
+
+    if (items.length === 0) {
+      if (!silent) showToast("⚠️ 기록할 유효한 추천 종목 가격 정보가 없습니다.");
+      return;
+    }
+
+    if (isServerConnected) {
+      try {
+        const res = await fetch("/api/ai-scorecard/record", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ as_of_date: recDate, items })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.records)) {
+            appState.aiRecHistory = data.records.map((r) => ({
+              ...r,
+              code: normalizeStockCode(r?.code, r?.market || "KR")
+            }));
+            saveLocalState();
+            renderAiScorecard();
+            triggerAutoCloudSync("ai-scorecard-record");
+            if (!silent) showToast(`📊 ${items.length}개 AI 추천 종목을 주간 성과표에 기록했습니다!`);
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    const nowStr = getLocalDateTimeStr();
+    const list = Array.isArray(appState.aiRecHistory) ? [...appState.aiRecHistory] : [];
+    items.forEach((it) => {
+      const idx = list.findIndex(
+        (x) => String(x?.rec_date || "").slice(0, 10) === it.rec_date && normalizeStockCode(x?.code, x?.market || "KR") === it.code
+      );
+      const baseP = it.entry_price > 0 ? it.entry_price : it.rec_price;
+      const evalP = it.rec_price > 0 ? it.rec_price : it.entry_price;
+      const simRet = (baseP > 0 && evalP > 0) ? Number((((evalP - baseP) / baseP) * 100).toFixed(2)) : 0;
+      if (idx >= 0) {
+        list[idx] = {
+          ...list[idx],
+          name: it.name,
+          market: it.market,
+          source: it.source,
+          rec_price: list[idx].rec_price > 0 ? list[idx].rec_price : it.rec_price,
+          entry_price: it.entry_price,
+          target_price: it.target_price,
+          stop_price: it.stop_price,
+          updated_at: nowStr
+        };
+      } else {
+        list.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          rec_date: it.rec_date,
+          code: it.code,
+          name: it.name,
+          market: it.market,
+          source: it.source,
+          rec_price: it.rec_price,
+          entry_price: it.entry_price,
+          target_price: it.target_price,
+          stop_price: it.stop_price,
+          eval_price: evalP,
+          eval_date: it.rec_date,
+          week_high: evalP,
+          week_low: evalP,
+          status: "TRACKING",
+          sim_return_pct: simRet,
+          raw_return_pct: 0,
+          created_at: nowStr,
+          updated_at: nowStr
+        });
+      }
+    });
+    appState.aiRecHistory = list.slice(0, 100);
+    saveLocalState();
+    renderAiScorecard();
+    triggerAutoCloudSync("ai-scorecard-record");
+    if (!silent) showToast(`📊 ${items.length}개 AI 추천 종목을 주간 성과표에 기록했습니다!`);
+  }
+
+  async function recordCurrentRecommendationsToScorecard(silent = false) {
+    const recs = (lastRenderedRecommendations && lastRenderedRecommendations.length > 0)
+      ? lastRenderedRecommendations
+      : (appState.recommendations || []);
+    if (!recs || recs.length === 0) {
+      if (!silent) showToast("⚠️ 현재 기록할 추천 종목이 없습니다. 먼저 AI 분석을 실행해 주세요.");
+      return;
+    }
+    const asOfDate = appState?.recommendationMeta?.as_of_date || getLocalDateStr();
+    await recordRecommendationsToScorecard(recs, asOfDate, "수동추천기록", silent);
+  }
+
+  async function evaluateAiScorecard(silent = false) {
+    const btn = document.getElementById("btn-scorecard-eval");
+    const prevTxt = btn ? btn.textContent : "";
+    if (btn) {
+      btn.textContent = "⏳ 주간 평가 중...";
+      btn.disabled = true;
+    }
+    try {
+      const history = Array.isArray(appState.aiRecHistory) ? [...appState.aiRecHistory] : [];
+      if (history.length === 0) {
+        if (!silent) showToast("⚠️ 먼저 AI 추천 종목을 기록해 주세요.");
+        return;
+      }
+
+      if (isServerConnected) {
+        try {
+          const res = await fetch("/api/ai-scorecard/evaluate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ force_all: false })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data?.records)) {
+              appState.aiRecHistory = data.records.map((r) => ({
+                ...r,
+                code: normalizeStockCode(r?.code, r?.market || "KR")
+              }));
+              saveLocalState();
+              renderAiScorecard();
+              triggerAutoCloudSync("ai-scorecard-eval");
+              if (!silent) {
+                showToast(`📊 주간 성과 갱신 완료 (${data.evaluated_count ?? 0}건 평가 · 실패 ${data.failed_count ?? 0}건)`);
+              }
+              return;
+            }
+          }
+        } catch (err) {
+          if (!err || err.name !== "TypeError") throw err;
+        }
+      }
+
+      const targets = history.filter((r) => String(r?.status || "TRACKING").toUpperCase() === "TRACKING").slice(0, 40);
+      if (targets.length === 0) {
+        if (!silent) showToast("✅ 이미 모든 추천 건의 7일 주간 평가가 완료되었습니다.");
+        return;
+      }
+
+      let evaluatedCount = 0;
+      let failedCount = 0;
+      const todayClean = getLocalDateStr();
+      const nowStr = getLocalDateTimeStr();
+
+      for (let i = 0; i < targets.length; i += 3) {
+        const chunk = targets.slice(i, i + 3);
+        await Promise.all(
+          chunk.map(async (rec) => {
+            const code = normalizeStockCode(rec.code, rec.market || "KR");
+            const market = String(rec.market || "KR").toUpperCase() === "US" ? "US" : "KR";
+            let candles = [];
+            let liveP = 0;
+            try {
+              const chartRes = await fetchStockChartData(code, market, "1M");
+              if (chartRes && Array.isArray(chartRes.candles)) candles = chartRes.candles;
+            } catch (_) {}
+            try {
+              const gp = await fetchGoogleFinanceInBrowser(code, market);
+              if (gp > 0) liveP = gp;
+            } catch (_) {}
+            if (candles.length === 0 && !(liveP > 0)) {
+              failedCount += 1;
+              return;
+            }
+            const updated = evaluateAiRecRecordLocal(rec, candles, liveP, todayClean);
+            updated.updated_at = nowStr;
+            const idx = history.findIndex(
+              (x) => String(x?.rec_date || "").slice(0, 10) === String(updated.rec_date || "").slice(0, 10)
+                && normalizeStockCode(x?.code, x?.market || "KR") === updated.code
+            );
+            if (idx >= 0) history[idx] = updated;
+            evaluatedCount += 1;
+          })
+        );
+      }
+
+      appState.aiRecHistory = history;
+      saveLocalState();
+      renderAiScorecard();
+      triggerAutoCloudSync("ai-scorecard-eval");
+      if (!silent) {
+        showToast(`📊 주간 성과 갱신 완료 (${evaluatedCount}건 평가 · 실패 ${failedCount}건)`);
+      }
+    } catch (err) {
+      if (!silent) showToast(`❌ 주간 성과 평가 오류: ${err?.message || String(err)}`);
+    } finally {
+      if (btn) {
+        btn.textContent = prevTxt;
+        btn.disabled = false;
+      }
+    }
+  }
+
+  async function deleteAiScorecardItem(idOrKey) {
+    if (!idOrKey) return;
+    if (!confirm("선택한 AI 추천 성과 기록을 삭제할까요?")) return;
+    const keyStr = String(idOrKey);
+    if (isServerConnected && /^\d+$/.test(keyStr)) {
+      try {
+        const res = await fetch("/api/ai-scorecard/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: Number(keyStr) })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.records)) {
+            appState.aiRecHistory = data.records;
+            saveLocalState();
+            renderAiScorecard();
+            triggerAutoCloudSync("ai-scorecard-delete");
+            showToast("🗑️ 추천 성과 기록이 삭제되었습니다.");
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    appState.aiRecHistory = (appState.aiRecHistory || []).filter((r) => {
+      const rKey = r.id != null ? String(r.id) : `${String(r.rec_date || "").slice(0, 10)}:${normalizeStockCode(r.code, r.market || "KR")}`;
+      return String(r.id) !== keyStr && rKey !== keyStr;
+    });
+    saveLocalState();
+    renderAiScorecard();
+    triggerAutoCloudSync("ai-scorecard-delete");
+    showToast("🗑️ 추천 성과 기록이 삭제되었습니다.");
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     updateCloudSyncHeaderBadge();
     if (sessionStorage.getItem("LOGGED_IN") === "1") {
@@ -6981,17 +8008,6 @@ ${JSON.stringify({
   window.addEventListener("focus", () => {
     scheduleAutoPullOnResume();
   });
-</script>
-<script>
-  if (
-    "serviceWorker" in navigator &&
-    window.location.protocol === "https:" &&
-    window.location.hostname !== "appassets.androidplatform.net"
-  ) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
-  }
 </script>
 </body>
 </html>
